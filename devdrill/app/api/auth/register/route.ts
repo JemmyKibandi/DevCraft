@@ -14,7 +14,7 @@ export async function POST(req: NextRequest) {
 
   const existing = await prisma.user.findUnique({ where: { email } });
   if (existing) {
-    return Response.json({ error: "An account with this email already exists" }, { status: 409 });
+    return Response.json({ error: "An account with this email already exists, Enter new email." }, { status: 409 });
   }
 
   const hashed = await bcrypt.hash(password, 12);
